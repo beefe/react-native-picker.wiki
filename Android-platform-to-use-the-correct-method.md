@@ -84,3 +84,6 @@ private final ReactNativeHost mReactNativeHost = new ReactNativeHost(this) {
 ### Running screenshots
 <img width="411" alt="5" src="https://cloud.githubusercontent.com/assets/3015681/21541695/5ef13b48-cdf3-11e6-8f8c-e10e5983df4b.png">
 
+### Version Info
+react-native-picker: github:beefe/react-native-picker(current: v4.0.14)
+react-native: v0.32.0
