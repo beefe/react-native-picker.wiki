@@ -50,6 +50,36 @@ $ react-native run-android
 rnpm-install info Android module react-native-picker is already linked
 rnpm-install info iOS module react-native-picker is already linked
 ```
+**The corresponding changes in the file :**
+
+* android/settings.gradle
+
+```gradle
+include ':react-native-picker'
+project(':react-native-picker').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-picker/android')
+```
+
+* android/app/build.gradle
+
+```gradle
+compile project(':react-native-picker')
+```
+
+* android/src/main/java/com.xx/MainApplication.java
+
+```java
+import com.beefe.picker.PickerViewPackage;
+
+private final ReactNativeHost mReactNativeHost = new ReactNativeHost(this) {
+        @Override
+        protected List<ReactPackage> getPackages() {
+            return Arrays.<ReactPackage>asList(
+                new MainReactPackage(),
+                new PickerViewPackage()          // Added there
+            );
+        }
+    };
+```
 
 ### Running screenshots
 <img width="411" alt="5" src="https://cloud.githubusercontent.com/assets/3015681/21541695/5ef13b48-cdf3-11e6-8f8c-e10e5983df4b.png">
